@@ -1,0 +1,335 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap");
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  /* VisionBoard Design System — Dusk palette */
+  --radius: 0.625rem;
+  --background: #F2F0F7;
+  --foreground: #252320;
+  --card: #FFFFFF;
+  --card-foreground: #252320;
+  --popover: #FFFFFF;
+  --popover-foreground: #252320;
+  --primary: #574879;
+  --primary-foreground: #FFFFFF;
+  --secondary: #EDE8F5;
+  --secondary-foreground: #252320;
+  --muted: #F8F6FB;
+  --muted-foreground: #94918A;
+  --accent: #EDE8F5;
+  --accent-foreground: #574879;
+  --destructive: oklch(0.55 0.20 25);
+  --destructive-foreground: #FFFFFF;
+  --border: #DCD8E8;
+  --input: #F8F6FB;
+  --ring: #9E8EC0;
+  --chart-1: #574879;
+  --chart-2: #4A6B4C;
+  --chart-3: #3A5878;
+  --chart-4: #7A4F3B;
+  --chart-5: oklch(0.68 0.20 25);
+  --sidebar: #F8F6FB;
+  --sidebar-foreground: #252320;
+  --sidebar-primary: #574879;
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: #EDE8F5;
+  --sidebar-accent-foreground: #574879;
+  --sidebar-border: #DCD8E8;
+  --sidebar-ring: #9E8EC0;
+
+  /* Design system extras */
+  --shadow-sm: 0 1px 3px rgba(20,18,10,.07), 0 1px 2px rgba(20,18,10,.04);
+  --shadow-md: 0 3px 10px rgba(20,18,10,.08);
+  --shadow-panel: 0 8px 32px rgba(0,0,0,.10);
+}
+
+/* Dark mode same as root since we use dark theme by default */
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'DM Sans', system-ui, sans-serif;
+  }
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [type="button"]:not(:disabled),
+  [type="submit"]:not(:disabled),
+  [type="reset"]:not(:disabled),
+  a[href],
+  select:not(:disabled),
+  input[type="checkbox"]:not(:disabled),
+  input[type="radio"]:not(:disabled) {
+    @apply cursor-pointer;
+  }
+}
+
+@layer components {
+  /**
+   * Custom container utility that centers content and adds responsive padding.
+   *
+   * This overrides Tailwind's default container behavior to:
+   * - Auto-center content (mx-auto)
+   * - Add responsive horizontal padding
+   * - Set max-width for large screens
+   *
+   * Usage: <div className="container">...</div>
+   *
+   * For custom widths, use max-w-* utilities directly:
+   * <div className="max-w-6xl mx-auto px-4">...</div>
+   */
+  .container {
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1rem; /* 16px - mobile padding */
+    padding-right: 1rem;
+  }
+
+  .flex {
+    min-height: 0;
+    min-width: 0;
+  }
+
+  @media (min-width: 640px) {
+    .container {
+      padding-left: 1.5rem; /* 24px - tablet padding */
+      padding-right: 1.5rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .container {
+      padding-left: 2rem; /* 32px - desktop padding */
+      padding-right: 2rem;
+      max-width: 1280px; /* Standard content width */
+    }
+  }
+}
+/* ═══════════════════════════════════════════════════════════════════════════
+   PRINT STYLES — Final Report PDF Export
+   ═══════════════════════════════════════════════════════════════════════════
+   Strategy: when printing, we show only the .print-report-content element
+   and reset all overflow/height constraints so the full document flows
+   across pages naturally.
+   ─────────────────────────────────────────────────────────────────────────── */
+
+@media print {
+  /* 1. Page setup */
+  @page {
+    size: A4 portrait;
+    margin: 20mm 18mm 20mm 18mm;
+  }
+
+  /* 2. Reset body to plain document flow */
+  html, body {
+    height: auto !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+    color: #111111 !important;
+    font-size: 11pt !important;
+    font-family: Georgia, 'Times New Roman', serif !important;
+  }
+
+  /* 3. Hide everything except the report content */
+  body > * {
+    display: none !important;
+  }
+
+  /* The root React mount point */
+  body > #root {
+    display: block !important;
+  }
+
+  /* Hide all UI chrome — nav, header, buttons, sidebar, sticky board */
+  #root > * {
+    display: none !important;
+  }
+
+  /* Show only the print-region */
+  .print-report-content {
+    display: block !important;
+    position: static !important;
+    width: 100% !important;
+    height: auto !important;
+    overflow: visible !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: #ffffff !important;
+    color: #111111 !important;
+  }
+
+  /* 4. Unwrap all flex/overflow containers inside the report */
+  .print-report-content *,
+  .print-report-content *::before,
+  .print-report-content *::after {
+    overflow: visible !important;
+    height: auto !important;
+    max-height: none !important;
+    min-height: 0 !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* 5. Typography */
+  .print-report-content h1 {
+    font-size: 22pt !important;
+    font-weight: 700 !important;
+    color: #111111 !important;
+    margin-bottom: 6pt !important;
+    page-break-after: avoid !important;
+  }
+
+  .print-report-content h2 {
+    font-size: 15pt !important;
+    font-weight: 600 !important;
+    color: #222222 !important;
+    margin-top: 18pt !important;
+    margin-bottom: 6pt !important;
+    page-break-after: avoid !important;
+  }
+
+  .print-report-content h3 {
+    font-size: 12pt !important;
+    font-weight: 600 !important;
+    color: #333333 !important;
+    margin-top: 12pt !important;
+    margin-bottom: 4pt !important;
+    page-break-after: avoid !important;
+  }
+
+  .print-report-content p {
+    font-size: 11pt !important;
+    line-height: 1.65 !important;
+    color: #222222 !important;
+    margin-bottom: 8pt !important;
+    orphans: 3 !important;
+    widows: 3 !important;
+  }
+
+  .print-report-content ul,
+  .print-report-content ol {
+    margin-left: 18pt !important;
+    margin-bottom: 8pt !important;
+  }
+
+  .print-report-content li {
+    font-size: 11pt !important;
+    line-height: 1.55 !important;
+    color: #222222 !important;
+    margin-bottom: 3pt !important;
+  }
+
+  .print-report-content strong {
+    font-weight: 700 !important;
+    color: #111111 !important;
+  }
+
+  /* 6. Section dividers (JournalRenderer pill badges) */
+  .print-report-content .print-section-divider {
+    display: flex !important;
+    align-items: center !important;
+    gap: 12pt !important;
+    margin: 16pt 0 10pt !important;
+    page-break-after: avoid !important;
+  }
+
+  .print-report-content .print-section-divider span {
+    font-size: 8pt !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.12em !important;
+    text-transform: uppercase !important;
+    color: #555555 !important;
+    border: 1px solid #cccccc !important;
+    padding: 2pt 8pt !important;
+    border-radius: 100px !important;
+    white-space: nowrap !important;
+    background: #f5f5f5 !important;
+  }
+
+  .print-report-content .print-section-divider hr {
+    flex: 1 !important;
+    border: none !important;
+    border-top: 1px solid #dddddd !important;
+    height: 0 !important;
+  }
+
+  /* 7. Report header block */
+  .print-report-header {
+    border-bottom: 2px solid #222222 !important;
+    padding-bottom: 12pt !important;
+    margin-bottom: 20pt !important;
+  }
+
+  .print-report-header .print-report-title {
+    font-size: 24pt !important;
+    font-weight: 700 !important;
+    color: #111111 !important;
+    margin: 0 0 4pt !important;
+  }
+
+  .print-report-header .print-report-meta {
+    font-size: 9pt !important;
+    color: #666666 !important;
+  }
+
+  /* 8. Page break helpers */
+  .print-page-break {
+    page-break-before: always !important;
+  }
+
+  .print-no-break {
+    page-break-inside: avoid !important;
+  }
+
+  /* 9. Hide UI-only elements even if inside the print region */
+  .print-hide {
+    display: none !important;
+  }
+}

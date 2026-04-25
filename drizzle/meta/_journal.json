@@ -1,0 +1,41 @@
+{
+  "version": "7",
+  "dialect": "mysql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "5",
+      "when": 1776684309090,
+      "tag": "0000_glamorous_genesis",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "5",
+      "when": 1776684467412,
+      "tag": "0001_smooth_ender_wiggin",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "5",
+      "when": 1776691811141,
+      "tag": "0002_rapid_tag",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "5",
+      "when": 1776692208112,
+      "tag": "0003_unique_captain_midlands",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "5",
+      "when": 1777065018333,
+      "tag": "0004_unique_shaman",
+      "breakpoints": true
+    }
+  ]
+}

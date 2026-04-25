@@ -1,0 +1,1 @@
+ALTER TABLE `sticky_notes` MODIFY COLUMN `authorId` int;
