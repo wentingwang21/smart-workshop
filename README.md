@@ -1,16 +1,24 @@
-# Workshop AI — AI-Powered Workshop Facilitator
+# Smart-workshop
 
-A real-time collaborative workshop tool where a moderator defines any topic, AI generates a tailored session structure, and teams work through it together — producing a structured vision statement and action plan.
+The AI-powered workshop tool for moderators and facilitators. Define your topic, invite your team — Smart-workshop handles the rest.
+
+Running a great workshop normally means hours of prep, frantic note-taking during the session, and a full afternoon writing up the output. Smart-workshop collapses all of that into one place: AI brings the external research, captures and synthesises your team's input in real time, and hands you a ready-to-share report the moment the session ends.
 
 ---
 
 ## What it does
 
-1. **Moderator creates a session** — enters a topic (e.g. "Q4 team offsite", "product launch strategy") and selects a goal type. AI generates 7 workshop sections organised into three phases.
-2. **Team joins via code + password** — no accounts required for participants.
-3. **Live session** — each section has a sticky-note board for team input and an AI research panel that auto-populates with relevant insights.
-4. **Synthesis** — after the context + vision sections, AI synthesises all inputs into a structured vision statement. After the action sections, it produces an action plan / roadmap.
-5. **Final report** — a combined document with vision, roadmap, and slide deck export.
+**For the moderator / facilitator:**
+- Describe your topic and goal — AI generates a full session structure in seconds, no agenda-building required
+- Each section comes pre-loaded with relevant external research and context, so the room starts informed
+- A live AI panel summarises team input as sticky notes are added — no manual note-taking
+- One click produces a structured vision statement or action plan from everything the team contributed
+- Walk out of the room with a shareable report: vision, decisions, roadmap, and slide deck — already written
+
+**For participants:**
+- Join with a 6-character code and password — no account or app download needed
+- Add ideas as sticky notes in real time alongside the rest of the team
+- See the AI synthesis as it builds, so everyone leaves aligned
 
 ## Tech stack
 
